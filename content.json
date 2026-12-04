@@ -1,0 +1,86 @@
+{
+  "name": "Sunny Shedge",
+  "role": "Data Analyst",
+  "location": "Brighton, UK",
+  "email": "sunnyshedge99uk@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/sunnyshedge",
+  "github": "https://github.com/SunnyShedgeDS",
+  "cv": "cv.pdf",
+  "headline": "I turn messy business data into clear decisions.",
+  "intro": "Data Analyst with an M.Sc. in Data Science (Distinction) from the University of Sussex and 3+ years of commercial experience as a Product Analyst on SAP S/4HANA. I take a question from raw data through SQL, Python and modelling to a dashboard people actually use.",
+  "open_to": ["Data Analyst", "BI Analyst", "Business Analyst", "Reporting Analyst"],
+  "stats": [
+    {"value": 3, "suffix": "+", "label": "years of commercial analytics"},
+    {"value": 4.0, "suffix": "%", "label": "MAPE on real restaurant sales", "decimals": 1},
+    {"value": 200, "suffix": "", "label": "model configs tuned in one grid search"},
+    {"value": 4, "suffix": "", "label": "end-to-end portfolio projects"}
+  ],
+  "projects": [
+    {
+      "title": "Restaurant Sales Forecasting",
+      "tag": "Machine learning · Forecasting",
+      "chart": "forecast",
+      "summary": "End-to-end pipeline forecasting daily sales from sales history, calendar events and weather. XGBoost tuned across 200 hyperparameter combinations and evaluated with walk-forward validation, delivered as a Streamlit dashboard.",
+      "metric": "96% accuracy · 4.0% MAPE",
+      "stack": ["Python", "XGBoost", "Pandas", "Streamlit"],
+      "code": "https://github.com/SunnyShedgeDS",
+      "demo": ""
+    },
+    {
+      "title": "UK Housing Price Predictor",
+      "tag": "Machine learning · Explainability",
+      "chart": "shap",
+      "summary": "Predicts property prices from HM Land Registry data with XGBoost and LightGBM, using SHAP values to show which features push each prediction up or down. Deployed as an interactive Streamlit app.",
+      "metric": "SHAP-explained predictions",
+      "stack": ["LightGBM", "XGBoost", "SHAP", "Streamlit"],
+      "code": "https://github.com/SunnyShedgeDS",
+      "demo": ""
+    },
+    {
+      "title": "UK Meningitis & Deprivation Analysis",
+      "tag": "Public data · Analysis",
+      "chart": "scatter",
+      "summary": "Pulls public health data from the UKHSA API and links it to the Index of Multiple Deprivation to explore how case rates vary between areas. Fully reproducible in a Jupyter notebook.",
+      "metric": "Live API → reproducible notebook",
+      "stack": ["REST API", "Pandas", "Matplotlib", "Jupyter"],
+      "code": "https://github.com/SunnyShedgeDS",
+      "demo": ""
+    },
+    {
+      "title": "Receipt to Excel",
+      "tag": "Automation · OCR",
+      "chart": "bars",
+      "summary": "Upload a photo of a shopping receipt and get a clean Excel sheet of items and prices. A small Python tool that removes manual data entry, built simply enough to extend.",
+      "metric": "Photo in → spreadsheet out",
+      "stack": ["Python", "OCR", "OpenPyXL"],
+      "code": "https://github.com/SunnyShedgeDS",
+      "demo": ""
+    }
+  ],
+  "skills": [
+    {"group": "Analysis", "items": ["SQL", "Python", "Pandas", "NumPy", "Excel (Advanced)"]},
+    {"group": "BI & visualisation", "items": ["Power BI", "Tableau", "Matplotlib", "Streamlit"]},
+    {"group": "Machine learning", "items": ["Scikit-learn", "XGBoost", "LightGBM", "SHAP", "Time series"]},
+    {"group": "Enterprise & tools", "items": ["SAP S/4HANA", "SAP Fiori", "SAP Debugger", "Git", "Jupyter", "VS Code"]}
+  ],
+  "timeline": [
+    {
+      "when": "Now",
+      "title": "Team Leader (part-time)",
+      "org": "Slim Chickens · Brighton",
+      "text": "Run shifts and lead the team. The restaurant's operational data became the basis of my sales forecasting project."
+    },
+    {
+      "when": "M.Sc.",
+      "title": "M.Sc. Data Science, Distinction",
+      "org": "University of Sussex",
+      "text": "Level 7 degree covering machine learning, statistics and data engineering."
+    },
+    {
+      "when": "3+ yrs",
+      "title": "Product Analyst",
+      "org": "Vistex APAC · Mumbai",
+      "text": "Analysed and supported SAP ERP / S/4HANA solutions for enterprise clients, translating business requirements into product features and debugging data and configuration issues."
+    }
+  ]
+}

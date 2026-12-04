@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} | {{ role }}</title>
+  <meta name="description" content="{{ name }}, {{ role }} in {{ location }}. SQL, Python, Power BI, Tableau, machine learning and SAP.">
+  <meta property="og:title" content="{{ name }} | {{ role }}">
+  <meta property="og:description" content="{{ headline }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314b8a6'/><path d='M7 22 L13 15 L18 19 L25 9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg2: #10161d;
+      --card: #131a22;
+      --ink: #e8edf2;
+      --muted: #94a0ad;
+      --line: #222c37;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --maxw: 1120px;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --display: "Space Grotesk", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.6; font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+    ::selection { background: var(--teal); color: #04231f; }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .25s, border-color .25s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled { background: rgba(11,15,20,.82); backdrop-filter: blur(10px); border-color: var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: var(--mono); font-size: 15px; color: var(--ink); }
+    .logo b { color: var(--teal); font-weight: 500; }
+    .nav-links { display: flex; gap: 26px; font-size: 14.5px; }
+    .nav-links a { color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 110px 0 70px; }
+    #bg-chart { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 20% 30%, rgba(45,212,191,.10), transparent 70%),
+        linear-gradient(to bottom, transparent 60%, var(--bg));
+    }
+    .hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--mono); font-size: 12.5px; color: var(--teal);
+      border: 1px solid rgba(45,212,191,.35); background: rgba(45,212,191,.07);
+      padding: 6px 12px; border-radius: 99px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(45,212,191,.7); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(45,212,191,0); } 100% { box-shadow: 0 0 0 0 rgba(45,212,191,0); } }
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(40px, 5.6vw, 70px); line-height: 1.04; letter-spacing: -0.03em;
+      margin: 22px 0 22px;
+    }
+    .grad { background: linear-gradient(90deg, var(--teal), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { color: var(--muted); font-size: 18px; max-width: 580px; }
+    .roles { margin-top: 18px; font-family: var(--mono); font-size: 13.5px; color: var(--muted); }
+    .roles span { color: var(--ink); }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line); color: var(--ink); background: var(--card);
+      transition: transform .15s, border-color .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: #3a4756; }
+    .btn.primary { background: var(--teal); color: #04231f; border-color: var(--teal); }
+    .btn.primary:hover { background: #5eead4; }
+
+    /* notebook cell */
+    .cell {
+      background: rgba(19,26,34,.88); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); overflow: hidden; backdrop-filter: blur(6px);
+    }
+    .cell-bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); align-items: center; }
+    .cell-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3440; }
+    .cell-bar i:nth-child(1) { background: #ff5f57; } .cell-bar i:nth-child(2) { background: #febc2e; } .cell-bar i:nth-child(3) { background: #28c840; }
+    .cell-bar small { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .cell pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.75; padding: 18px 20px; white-space: pre-wrap; min-height: 300px; }
+    .k { color: #c084fc; } .s { color: var(--amber); } .n { color: var(--rose); } .c { color: #5b6b7c; } .f { color: var(--teal); } .p { color: var(--muted); }
+    .caret { display: inline-block; width: 8px; height: 16px; background: var(--teal); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- stats ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--line); gap: 1px; margin-top: -30px; position: relative; z-index: 3; }
+    .stat { background: var(--bg2); padding: 26px 24px; }
+    .stat b { font-family: var(--display); font-size: 38px; font-weight: 700; letter-spacing: -0.02em; display: block; }
+    .stat small { color: var(--muted); font-size: 13.5px; }
+
+    /* ---------- sections ---------- */
+    section { padding: 110px 0 40px; }
+    .kicker { font-family: var(--mono); font-size: 13px; color: var(--teal); }
+    h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); letter-spacing: -0.02em; margin: 8px 0 14px; }
+    .sub { color: var(--muted); max-width: 620px; margin-bottom: 40px; }
+
+    /* ---------- projects ---------- */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(45,212,191,.10), transparent 60%);
+    }
+    .card:hover { transform: translateY(-4px); border-color: #2f3d4b; }
+    .card:hover::before { opacity: 1; }
+    .chart-box { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 20px; }
+    .chart { width: 100%; height: auto; display: block; }
+    .c-line { fill: none; stroke: var(--ink); stroke-width: 1.6; opacity: .75; }
+    .c-pred { fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-dasharray: 5 4; }
+    .c-shade { fill: rgba(45,212,191,.08); }
+    .c-label { fill: var(--muted); font: 10px var(--mono); }
+    .c-axis { stroke: #3a4756; stroke-width: 1; }
+    .c-pos { fill: var(--rose); opacity: .85; } .c-neg { fill: #60a5fa; opacity: .85; }
+    .c-dot { fill: var(--amber); opacity: .75; }
+    .c-bar { fill: var(--teal); opacity: .8; }
+    .card .tag { font-family: var(--mono); font-size: 12px; color: var(--teal); }
+    .card h3 { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 6px 0 10px; letter-spacing: -0.01em; }
+    .card p { color: var(--muted); font-size: 15px; flex: 1; }
+    .metric { margin-top: 16px; align-self: flex-start; font-family: var(--mono); font-size: 13px; color: var(--amber); background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); padding: 5px 10px; border-radius: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+    .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+    .links { display: flex; gap: 18px; font-weight: 600; font-size: 14.5px; }
+    .links a:hover { text-decoration: underline; }
+
+    /* ---------- python lab ---------- */
+    .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    #code {
+      flex: 1; width: 100%; min-height: 400px; resize: vertical; border: 0; outline: 0;
+      background: transparent; color: var(--ink); font: 13.2px/1.7 var(--mono); padding: 16px 18px; tab-size: 4;
+    }
+    #run { padding: 8px 16px; font-size: 14px; }
+    #run[disabled] { opacity: .6; cursor: wait; transform: none; }
+    .out { padding: 16px 18px; }
+    #plot { width: 100%; height: 240px; display: block; }
+    #stdout { font: 13px/1.7 var(--mono); color: var(--teal); white-space: pre-wrap; margin-top: 12px; min-height: 60px; }
+    #stdout.err { color: var(--rose); }
+    .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+    .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+    .hint { font-size: 13px; color: var(--muted); padding: 0 18px 16px; }
+
+    /* ---------- skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .skill h4 { font-family: var(--mono); font-weight: 500; font-size: 12.5px; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+    .skill ul { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill li { font-size: 13.5px; padding: 4px 10px; border-radius: 8px; background: var(--bg2); border: 1px solid var(--line); }
+
+    /* ---------- timeline ---------- */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--teal), transparent); }
+    .t-item { position: relative; margin-bottom: 38px; display: grid; grid-template-columns: 110px 1fr; gap: 24px; }
+    .t-item::before { content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--teal); }
+    .t-when { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
+    .t-item h3 { font-family: var(--display); font-size: 20px; font-weight: 600; }
+    .t-org { color: var(--teal); font-size: 15px; }
+    .t-item p { color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 640px; }
+
+    /* ---------- contact ---------- */
+    .contact { text-align: center; padding: 120px 0 100px; }
+    .contact h2 { font-size: clamp(36px, 5vw, 58px); }
+    .contact .sub { margin: 0 auto 32px; }
+    .contact .cta { justify-content: center; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; text-align: center; font-size: 13.5px; color: var(--muted); font-family: var(--mono); }
+
+    /* ---------- reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse, .caret { animation: none; }
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .hero .wrap, .lab, .grid { grid-template-columns: 1fr; }
+      .stats, .skills { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .cell pre { min-height: 0; }
+    }
+    @media (max-width: 520px) {
+      .stats, .skills { grid-template-columns: 1fr; }
+      .t-item { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><b>~/</b>sunny-shedge</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#lab">Python lab</a>
+      <a href="#skills">Toolkit</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <canvas id="bg-chart"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="status"><span class="pulse"></span>Open to work · {{ location }}</span>
+      <h1>{{ headline.split(' clear ')[0] }} <span class="grad">clear {{ headline.split(' clear ')[1] }}</span></h1>
+      <p class="lede">{{ intro }}</p>
+      <p class="roles">Looking for: {% for r in open_to %}<span>{{ r }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn" href="{{ cv }}" target="_blank">Download CV</a>
+        <a class="btn" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="cell reveal">
+      <div class="cell-bar"><i></i><i></i><i></i><small>about_me.py</small></div>
+      <pre id="typed"></pre>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    {% for s in stats %}
+    <div class="stat">
+      <b class="count" data-to="{{ s.value }}" data-dec="{{ s.decimals or 0 }}" data-suffix="{{ s.suffix }}">0{{ s.suffix }}</b>
+      <small>{{ s.label }}</small>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <p class="kicker reveal">01 / projects</p>
+    <h2 class="reveal">Selected work</h2>
+    <p class="sub reveal">End-to-end projects, from raw data to a model or dashboard someone can use. The charts are drawn by the Python script that builds this site.</p>
+    <div class="grid">
+      {% for p in projects %}
+      <article class="card reveal">
+        <div class="chart-box">{{ p.svg | safe }}</div>
+        <span class="tag">{{ p.tag }}</span>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <span class="metric">{{ p.metric }}</span>
+        <div class="chips">{% for t in p.stack %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+        <div class="links">
+          <a href="{{ p.code }}" target="_blank" rel="noopener">Code →</a>
+          {% if p.demo %}<a href="{{ p.demo }}" target="_blank" rel="noopener">Live app →</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= PYTHON LAB ================= -->
+<section id="lab">
+  <div class="wrap">
+    <p class="kicker reveal">02 / python lab</p>
+    <h2 class="reveal">Run my Python in your browser</h2>
+    <p class="sub reveal">A small version of my forecasting approach: fit trend and weekly seasonality on 100 days of sales, then predict the next 20. It's real Python (NumPy via Pyodide), so you can edit the code and run it again.</p>
+
+    <div class="lab reveal">
+      <div class="panel">
+        <div class="panel-head">
+          <span>forecast.py</span>
+          <button id="run" class="btn primary">▶ Run</button>
+        </div>
+        <textarea id="code" spellcheck="false">import numpy as np
+
+rng = np.random.default_rng(42)
+
+# 120 days of synthetic restaurant sales
+days = np.arange(120)
+weekly = 1 + 0.35 * np.sin(2 * np.pi * days / 7)   # weekend peaks
+trend = 1 + days / 400                              # slow growth
+sales = 2000 * weekly * trend + rng.normal(0, 120, len(days))
+
+# features: intercept, trend, weekly seasonality
+X = np.column_stack([
+    np.ones_like(days),
+    days,
+    np.sin(2 * np.pi * days / 7),
+    np.cos(2 * np.pi * days / 7),
+])
+
+train, test = slice(0, 100), slice(100, 120)
+coef, *_ = np.linalg.lstsq(X[train], sales[train], rcond=None)
+pred = X @ coef
+
+mape = np.mean(np.abs((sales[test] - pred[test]) / sales[test])) * 100
+print(f"Trained on 100 days, forecast 20 days")
+print(f"Test MAPE: {mape:.1f}%")
+
+# 'sales' and 'pred' are plotted on the right
+</textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>output</span>
+          <span class="legend"><span><i style="background:var(--ink)"></i>actual</span><span><i style="background:var(--teal)"></i>model</span></span>
+        </div>
+        <div class="out">
+          <canvas id="plot"></canvas>
+          <div id="stdout">Click ▶ Run to load Python (about 10 MB the first time) and run the model.</div>
+        </div>
+        <p class="hint">Try changing <code>slice(0, 100)</code> to train on fewer days, or increase the noise, and watch the MAPE change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <p class="kicker reveal">03 / toolkit</p>
+    <h2 class="reveal">What I work with</h2>
+    <p class="sub reveal">Strong SQL and Python for the analysis, BI tools for the delivery, and enterprise SAP experience from three years in industry.</p>
+    <div class="skills">
+      {% for g in skills %}
+      <div class="skill reveal">
+        <h4>{{ g.group }}</h4>
+        <ul>{% for i in g['items'] %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <p class="kicker reveal">04 / experience</p>
+    <h2 class="reveal">Experience &amp; education</h2>
+    <div class="timeline" style="margin-top:36px">
+      {% for t in timeline %}
+      <div class="t-item reveal">
+        <div class="t-when">{{ t.when }}</div>
+        <div>
+          <h3>{{ t.title }}</h3>
+          <div class="t-org">{{ t.org }}</div>
+          <p>{{ t.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="kicker reveal">05 / contact</p>
+    <h2 class="reveal">Let's work <span class="grad">together</span></h2>
+    <p class="sub reveal">I'm looking for {{ open_to | join(', ') }} roles in the UK. I'm happy to chat about a role, a dataset or a dashboard.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="mailto:{{ email }}">Email me</a>
+      <a class="btn" href="{{ linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="{{ github }}" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> {{ name }} · built with Python + Jinja2 · hosted on GitHub Pages</footer>
+
+<script>
+/* ---------- nav background on scroll ---------- */
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 20), { passive: true });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- scroll reveal + count-up ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll(".count").forEach(countUp);
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+function countUp(el) {
+  const to = parseFloat(el.dataset.to), dec = +el.dataset.dec, suf = el.dataset.suffix;
+  if (reduceMotion) { el.textContent = to.toFixed(dec) + suf; return; }
+  const t0 = performance.now(), dur = 1400;
+  (function step(t) {
+    const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = (to * e).toFixed(dec) + suf;
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- card spotlight ---------- */
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+
+/* ---------- typed notebook cell ---------- */
+const lines = [
+  ['<span class="k">class</span> <span class="f">DataAnalyst</span>:', 0],
+  ['    name     = <span class="s">"Sunny Shedge"</span>', 0],
+  ['    based_in = <span class="s">"Brighton, UK"</span>', 0],
+  ['    degree   = <span class="s">"M.Sc. Data Science"</span>  <span class="c"># Distinction</span>', 0],
+  ['    exp_yrs  = <span class="n">3</span>', 0],
+  ['    stack    = [<span class="s">"SQL"</span>, <span class="s">"Python"</span>, <span class="s">"Power BI"</span>,', 0],
+  ['                <span class="s">"Tableau"</span>, <span class="s">"SAP S/4HANA"</span>]', 0],
+  ['', 0],
+  ['    <span class="k">def</span> <span class="f">solve</span>(self, problem):', 0],
+  ['        <span class="c"># question → SQL → model → dashboard</span>', 0],
+  ['        <span class="k">return</span> <span class="s">"clear decision"</span>', 0],
+  ['', 0],
+  ['<span class="p">&gt;&gt;&gt;</span> DataAnalyst().solve(<span class="s">"your data"</span>)', 0],
+  ['<span class="s">\'clear decision\'</span>', 0],
+];
+const typed = document.getElementById("typed");
+if (reduceMotion) {
+  typed.innerHTML = lines.map(l => l[0]).join("\n");
+} else {
+  let i = 0;
+  (function nextLine() {
+    if (i > lines.length - 1) { typed.innerHTML += '<span class="caret"></span>'; return; }
+    typed.innerHTML += (i ? "\n" : "") + lines[i][0];
+    i++;
+    setTimeout(nextLine, lines[i - 1][0] ? 140 : 60);
+  })();
+}
+
+/* ---------- animated background chart ---------- */
+(function bg() {
+  const cv = document.getElementById("bg-chart"), ctx = cv.getContext("2d");
+  let w, h, t = 0;
+  function size() { w = cv.width = cv.offsetWidth * devicePixelRatio; h = cv.height = cv.offsetHeight * devicePixelRatio; }
+  size(); addEventListener("resize", size);
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(148,160,173,.07)"; ctx.lineWidth = 1;
+    const g = 60 * devicePixelRatio;
+    for (let x = 0; x < w; x += g) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += g) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    const series = [["rgba(45,212,191,.55)", 0, .62], ["rgba(251,191,36,.30)", 2, .70], ["rgba(148,160,173,.18)", 4, .78]];
+    series.forEach(([col, ph, base]) => {
+      ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2 * devicePixelRatio;
+      for (let x = 0; x <= w; x += 6) {
+        const u = x / w;
+        const y = h * base - Math.sin(u * 14 + t + ph) * h * .04 - Math.sin(u * 3.2 + t * .6 + ph) * h * .07 - u * h * .12;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    });
+    t += .006;
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ---------- python lab (Pyodide, loaded only on first click) ---------- */
+const runBtn = document.getElementById("run"), out = document.getElementById("stdout");
+let pyodide = null;
+
+async function loadPython() {
+  out.className = ""; out.textContent = "Loading Python runtime…";
+  await new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+    s.onload = res; s.onerror = () => rej(new Error("Could not load Pyodide"));
+    document.head.appendChild(s);
+  });
+  const py = await loadPyodide();
+  out.textContent = "Loading NumPy…";
+  await py.loadPackage("numpy");
+  return py;
+}
+
+runBtn.addEventListener("click", async () => {
+  runBtn.disabled = true; runBtn.textContent = "Running…";
+  try {
+    if (!pyodide) pyodide = await loadPython();
+    let buf = "";
+    pyodide.setStdout({ batched: s => buf += s + "\n" });
+    await pyodide.runPythonAsync(document.getElementById("code").value);
+    out.className = ""; out.textContent = buf || "(no output)";
+    const g = n => { const v = pyodide.globals.get(n); return v && v.toJs ? Array.from(v.toJs()) : null; };
+    const sales = g("sales"), pred = g("pred");
+    if (sales && pred) plot(sales, pred);
+  } catch (err) {
+    out.className = "err"; out.textContent = String(err.message || err).split("\n").slice(-4).join("\n");
+  }
+  runBtn.disabled = false; runBtn.textContent = "▶ Run again";
+});
+
+function plot(actual, model) {
+  const cv = document.getElementById("plot"), ctx = cv.getContext("2d"), dpr = devicePixelRatio;
+  const W = cv.width = cv.offsetWidth * dpr, H = cv.height = cv.offsetHeight * dpr, P = 10 * dpr;
+  const all = actual.concat(model), lo = Math.min(...all), hi = Math.max(...all), n = actual.length;
+  const X = i => P + i / (n - 1) * (W - 2 * P), Y = v => H - P - (v - lo) / (hi - lo || 1) * (H - 2 * P);
+  ctx.clearRect(0, 0, W, H);
+  const split = Math.round(n * 100 / 120);
+  ctx.fillStyle = "rgba(45,212,191,.08)"; ctx.fillRect(X(split), 0, W - X(split), H);
+  ctx.fillStyle = "#94a0ad"; ctx.font = `${11 * dpr}px JetBrains Mono`; ctx.fillText("forecast", X(split) + 6 * dpr, 16 * dpr);
+  const line = (arr, col, dash, wid) => {
+    ctx.beginPath(); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = wid * dpr;
+    arr.forEach((v, i) => i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))); ctx.stroke();
+  };
+  line(actual, "rgba(232,237,242,.75)", [], 1.4);
+  line(model, "#2dd4bf", [6 * dpr, 4 * dpr], 2.2);
+  ctx.setLineDash([]);
+}
+</script>
+</body>
+</html>
