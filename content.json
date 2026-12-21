@@ -59,7 +59,7 @@
   ],
   "skills": [
     {"group": "Analysis", "items": ["SQL", "Python", "Pandas", "NumPy", "Excel (Advanced)"]},
-    {"group": "BI & visualisation", "items": ["Power BI", "Tableau", "Matplotlib", "Streamlit"]},
+    {"group": "BI & visualisation", "items": ["Excel","Power BI", "Tableau", "Matplotlib", "Streamlit"]},
     {"group": "Machine learning", "items": ["Scikit-learn", "XGBoost", "LightGBM", "SHAP", "Time series"]},
     {"group": "Enterprise & tools", "items": ["SAP S/4HANA", "SAP Fiori", "SAP Debugger", "Git", "Jupyter", "VS Code"]}
   ],
